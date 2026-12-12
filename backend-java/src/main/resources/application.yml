@@ -1,0 +1,21 @@
+server:
+  port: ${PORT:5000}
+
+spring:
+  application:
+    name: medisync-backend
+  data:
+    mongodb:
+      uri: ${MONGO_URL:${MONGO_URI:mongodb://localhost:27017/medisync}}
+      auto-index-creation: true
+
+medisync:
+  jwt:
+    secret: ${JWT_SECRET:medisync_dev_secret}
+    expiration-ms: 1036800000 # 12 days in milliseconds (12 * 24 * 60 * 60 * 1000)
+  cookie:
+    max-age-seconds: 604800 # 7 days in seconds (7 * 24 * 60 * 60)
+
+logging:
+  level:
+    com.medisync: INFO
