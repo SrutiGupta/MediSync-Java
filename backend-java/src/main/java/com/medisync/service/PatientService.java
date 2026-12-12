@@ -105,8 +105,8 @@ public class PatientService {
         return patients.stream()
                 .map(p -> PatientResponse.from(
                         p,
-                        doctorsById.get(p.getDoctorAssigned()),
-                        bedsById.get(p.getBedAssigned())
+                        p.getDoctorAssigned() != null ? doctorsById.get(p.getDoctorAssigned()) : null,
+                        p.getBedAssigned() != null ? bedsById.get(p.getBedAssigned()) : null
                 ))
                 .toList();
     }

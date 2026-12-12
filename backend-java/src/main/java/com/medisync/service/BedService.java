@@ -80,7 +80,12 @@ public class BedService {
                         .collect(Collectors.toMap(Patient::getId, Function.identity()));
 
         return beds.stream()
-                .map(bed -> BedResponse.from(bed, patientsById.get(bed.getAssignedPatient())))
+                .map(bed -> {
+                    Patient patient = bed.getAssignedPatient() != null
+                            ? patientsById.get(bed.getAssignedPatient())
+                            : null;
+                    return BedResponse.from(bed, patient);
+                })
                 .toList();
     }
 
