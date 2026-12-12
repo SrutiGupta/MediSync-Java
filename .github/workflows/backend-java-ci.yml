@@ -1,0 +1,40 @@
+name: MediSync Java Backend CI
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'backend-java/**'
+      - '.github/workflows/backend-java-ci.yml'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'backend-java/**'
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend-java
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'maven'
+          cache-dependency-path: backend-java/pom.xml
+
+      - name: Make Maven Wrapper executable
+        run: chmod +x mvnw
+
+      - name: Build and run tests
+        run: ./mvnw -B test
+
+      - name: Package JAR
+        run: ./mvnw -B -DskipTests package
